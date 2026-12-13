@@ -1,5 +1,5 @@
 ## YouTrack task
-<!-- for example LEX-12, with the link -->
+<!-- for example LEX-80, with the link -->
 
 ## What changed and why
 
@@ -12,3 +12,4 @@
 - [ ] Numbers and names are consistent with the other documents
 - [ ] No secrets or personal data
 - [ ] Review comments are answered
+- [ ] The YouTrack task ID is in the branch name, the commit and this description
