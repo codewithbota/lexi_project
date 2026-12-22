@@ -9,7 +9,7 @@
 ## Main decisions
 - Mobile app: React Native + Expo (score 4.55 against Flutter 3.90)
 - Backend: Supabase (login, PostgreSQL, Edge Functions); the Gemini key is kept only on the server
-- AI: Gemini 3.5 Flash-Lite as the primary model, Gemini 3.8 Flash as the backup
-- Limits: text up to 60,000 characters (about 30 pages), PDF up to 10 MB and 30 pages, up to 50 items in one lesson, batches of up to 25 items, 150 items per user per day
+- AI: Gemini 3.5 Flash-Lite as the primary model; no backup model in the prototype
+- Limits: text up to 100,000 characters, PDF up to 10 MB and 30 pages, up to 50 items in one lesson, batches of up to 10 items, 150 items per user per day
 
 The limits are initial values. We check them on the prototype and change them if the measurements require it.
