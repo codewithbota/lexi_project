@@ -1,4 +1,4 @@
-// LEX-33: root layout. Shows the login screens to guests and the app to signed-in users.
+// LEX-33, LEX-36: root layout. Shows the login screens to guests and the app to signed-in users.
 import { Stack } from 'expo-router';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
@@ -31,6 +31,9 @@ function RootNavigator() {
       {/* Screens for signed-in users. New screens (library, reader, dictionary) go here. */}
       <Stack.Protected guard={isSignedIn}>
         <Stack.Screen name="index" />
+        <Stack.Screen name="add-material" />
+        <Stack.Screen name="paste-text" />
+        <Stack.Screen name="lesson/[id]" />
       </Stack.Protected>
 
       {/* Screens for guests */}
