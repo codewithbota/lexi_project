@@ -69,6 +69,17 @@ export const en = {
     readerComingSoon: 'The reader opens here (LEX-30).',
     notFound: 'Lesson not found',
   },
+  reader: {
+    partOf: (current: number, total: number) => `Part ${current} of ${total}`,
+    tapLastWord: 'tap the last word for a phrase',
+    addWord: 'Add word',
+    cancel: 'Cancel',
+    selectedCount: (count: number, max: number) => `${count} / ${max} selected`,
+    prepareNotes: 'Prepare study notes',
+    notesComingSoon: 'The study notes screen comes next (LEX-41).',
+    limitReached: (max: number) => `You can select up to ${max} words and phrases in one lesson. Remove one to add another.`,
+    overlap: 'This phrase covers a word you already selected. Remove that word first.',
+  },
   tips: {
     gotIt: 'Got it',
     pasteText: {
@@ -82,10 +93,10 @@ export const en = {
     reader: {
       title: 'How to select words',
       lines: [
-        'Tap a word to select it.',
-        'For a phrase, tap its first word, then its last word.',
-        'Tap a selected word again to remove it.',
-        'When you are ready, press "Prepare study notes".',
+        'Word: tap it twice, or tap it once and press "Add word".',
+        'Phrase: tap its first word, then its last word.',
+        'Tap a selected word or phrase to remove it.',
+        'Up to 50 words and phrases per lesson. Then press "Prepare study notes".',
       ],
     },
   },
