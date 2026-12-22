@@ -31,11 +31,9 @@ The correct-in-context score is our own rating of 10 items per run. A rating by 
 | Question | Decision | Why |
 |---|---|---|
 | Primary model | Gemini 3.5 Flash-Lite | same quality, faster, 500 requests per day |
-| Backup model | Gemini 3.8 Flash | own quota; slower and only 20 requests per day, so it is used only if the primary fails; batches of 10 items for it |
-| Batch size | up to 25 items | 10 items take 8-24 s and 50 items about 43 s; a bigger batch means fewer requests per day |
-| Text limit | 60,000 characters | a 30-page document is about 54,000 characters |
+| Backup model | none for now | Gemini 3.8 Flash took 78 s for 10 items and allows only 20 requests per day; after 2 failed retries the user sees "Try again" |
+| Batch size | up to 10 items | only 10 items were measured (7.6-23.7 s); the first notes appear sooner and a failure repeats only 10 items |
+| Text limit | 100,000 characters | our 36-page report has about 71,700 characters (about 2,000 per page); a dense page has about 3,000, so 30 pages give about 90,000 |
 | PDF limit | 10 MB and 30 pages | a 30-page article usually weighs 1-10 MB |
 | Items per lesson | 50 | keeps a lesson within 4 minutes |
-| Items per user per day | 150 | with 10-15 test users it stays far below the 500 requests per day |
-
-
+| Items per user per day | 150 | 3 lessons of 50 = 15 requests; 15 test users x 15 = 225 of 500 requests per day |
