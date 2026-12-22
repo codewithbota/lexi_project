@@ -2,7 +2,7 @@
 // Other features (lessons, dictionary, AI notes) import `supabase` from here.
 import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient, processLock } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
@@ -14,13 +14,16 @@ if (!supabaseUrl || !supabaseAnonKey) {
   );
 }
 
+// When the web version is prepared on the laptop (server rendering), there is no phone or browser storage.
+// The session is then not read or saved there; the phone and the browser work as usual.
+const isServerRendering = Platform.OS === 'web' && typeof window === 'undefined';
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: AsyncStorage, // keeps the login after the app is closed (session persists after restart)
-    autoRefreshToken: true,
-    persistSession: true,
+    storage: isServerRendering ? undefined : AsyncStorage, // keeps the login after the app is closed
+    autoRefreshToken: !isServerRendering,
+    persistSession: !isServerRendering,
     detectSessionInUrl: false, // there are no login links in a mobile app
-    lock: processLock,
   },
 });
 
