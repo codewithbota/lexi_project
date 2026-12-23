@@ -1,6 +1,6 @@
-// LEX-30 / LEX-39: reader screen. Replaces the lesson placeholder from LEX-36.
+// LEX-30 / LEX-39 / LEX-41: reader screen. Replaces the lesson placeholder from LEX-36.
 // The text is shown part by part (LEX-32); words are selected by tapping (rules in features/reader/selection.ts).
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,6 +21,7 @@ import { en } from '@/i18n/en';
 
 export default function ReaderScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
   const tip = useTip('reader');
   const scrollRef = useRef<ScrollViewInstance>(null);
 
@@ -183,7 +184,7 @@ export default function ReaderScreen() {
             <PrimaryButton
               title={en.reader.prepareNotes}
               disabled={highlights.length === 0}
-              onPress={() => Alert.alert(en.reader.prepareNotes, en.reader.notesComingSoon)}
+              onPress={() => router.push({ pathname: '/notes/[lessonId]', params: { lessonId: lesson.id } })}
             />
           </>
         )}
