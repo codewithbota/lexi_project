@@ -1,11 +1,15 @@
-// App colours in one place. The night theme (LEX-37) will add a second set with the same names.
+// App colours in one place, taken from the Figma prototype (LEX-94).
+// The night theme (LEX-37) will add a second set with the same names.
 export const colors = {
-  primary: '#4F46E5',
-  text: '#111827',
-  muted: '#6B7280',
-  border: '#D1D5DB',
-  surface: '#FFFFFF',
-  background: '#F9FAFB',
+  primary: '#4F8A78', // green buttons, active tab, "+" button
+  primarySoft: '#E1EEE9', // light green chips and icon backgrounds
+  text: '#22302D',
+  muted: '#7C8985',
+  border: '#E3E8E5',
+  surface: '#FFFFFF', // cards
+  background: '#F7F8F6', // screen background
   danger: '#DC2626',
-  success: '#059669',
+  dangerSoft: '#FBEDEA',
+  success: '#4F8A78',
+  overlay: 'rgba(34, 48, 45, 0.35)', // dim behind the Add material menu
 };
